@@ -145,7 +145,7 @@ Candidate workflow: same file layout as the lib (`<name>.component.tsx`, `.compo
 7. **Week view.**
 8. **History view.**
 9. **PWA + headers:** manifest, SW, `_headers`, update prompt, offline check.
-10. **CI/CD:** pr.yml, codeql.yml, dependabot.yml, deploy.yml.
+10. **CI/CD:** lint.yml, test.yml, build.yml, security.yml, codeql.yml, dependabot.yml, deploy.yml (split from pr.yml, ADR 0022).
 11. **Lib PRs:** move candidates to e-ink-ui-lib, release, swap imports, delete candidates. ✅ Done: lib 1.2.0, ADR 0013.
 
 ## 12. Verification

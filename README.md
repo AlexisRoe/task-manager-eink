@@ -1,5 +1,11 @@
 # Daybook
 
+[![Lint](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/lint.yml/badge.svg)](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/lint.yml)
+[![Test](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/test.yml/badge.svg)](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/test.yml)
+[![Build](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/build.yml/badge.svg)](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/build.yml)
+[![Security](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/security.yml/badge.svg)](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/security.yml)
+[![CodeQL](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/codeql.yml/badge.svg)](https://github.com/AlexisRoe/task-manager-eink/actions/workflows/codeql.yml)
+
 **A calm, private day planner for e-ink tablets.**
 
 Daybook is a standalone-only Progressive Web App (landscape and portrait) for planning your day and your week, keeping up daily habits and looking back at your progress. It is built for the constraints of e-ink screens: high contrast, no animations, no colour, large touch targets.
@@ -136,8 +142,8 @@ The original prototype loaded web fonts from Google, kept state in memory and ha
 | **Untrusted persisted data** | Stored data is validated with type guards on load, schema changes need a versioned migration, and corrupt data is reset with an in-app notice instead of crashing. |
 | **Input handling** | Every user input is trimmed, validated and length-limited (task and habit titles 120, notes 1000 characters, `HH:MM` times, enumerated values). User text is only rendered as React text; `dangerouslySetInnerHTML`, `eval` and `new Function` are not used. IDs come from `crypto.randomUUID()`. |
 | **Dependencies** | Five runtime dependencies, exact versions pinned, lockfile committed, installs via `npm ci`, `ignore-scripts=true`, `engine-strict`. Each dependency is justified in an ADR. |
-| **Supply-chain checks** | `npm run security` runs `npm audit` (fails on high severity) and verifies registry signatures; Dependabot updates npm packages and GitHub Actions weekly. |
-| **CI/CD** | GitHub Actions are pinned to commit SHAs with least-privilege `permissions`, no persisted checkout credentials, dependency review, gitleaks secret scanning and CodeQL on every PR. Deployment (currently manual only) runs only from `main` in a protected `production` environment with a project-scoped token. |
+| **Supply-chain checks** | `npm run security` runs `npm audit` (fails on high severity) and verifies registry signatures; Dependabot updates npm packages and GitHub Actions weekly, after a 7-day cooldown. |
+| **CI/CD** | GitHub Actions are pinned to commit SHAs with least-privilege `permissions` and no persisted checkout credentials. Each concern has its own workflow on every PR and on `main` ([ADR 0022](docs/decisions/0022-separate-ci-and-security-pipelines.md)): **Security** (dependency review, `npm audit` with signatures, gitleaks secret scanning, zizmor workflow audit; also weekly), **CodeQL**, **Lint**, **Test** and **Build**. Deployment (currently manual only) runs only from `main` in a protected `production` environment with a project-scoped token and without a dependency cache. |
 | **Quality gates** | `npm run check` (lint, strict TypeScript, tests with enforced coverage thresholds, build) must pass before any change is done. |
 | **Secrets** | `.env*`, `.dev.vars` and Cloudflare tokens are git-ignored and never committed. |
 
@@ -145,7 +151,7 @@ The original prototype loaded web fonts from Google, kept state in memory and ha
 
 Deployment is paused: `.github/workflows/deploy.yml` runs only when started manually (see [ADR 0021](docs/decisions/0021-pause-automatic-deploy.md)). It runs `npm run check`, then `wrangler deploy` (static assets from `dist/`, SPA fallback in `wrangler.jsonc`). It needs a `production` environment and a project-scoped `CLOUDFLARE_API_TOKEN` secret.
 
-Set up branch protection on `main` yourself: require the `PR` checks (`check`, `dependency-review`, `secret-scan`) and `CodeQL`, require review, block force pushes.
+Set up branch protection on `main` yourself: require the checks of the Lint, Test, Build, Security and CodeQL workflows, require review, block force pushes.
 
 ## License
 
