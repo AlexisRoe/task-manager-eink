@@ -31,7 +31,7 @@ Runtime deps are limited to: `react`, `react-dom`, `zustand`, `idb-keyval`, `e-i
 
 ## 4. Business rules (ported from prototype logic)
 - **Materialize day:** one-offs on date + series where `anchorDate ≤ date ≤ endDate?` and rule matches and occurrence not skipped.
-- **Sorting:** Scheduled by start time; Anytime by priority; week/history lists: scheduled first, Anytime last.
+- **Sorting:** Scheduled by start time; Anytime by priority; Day list: Anytime first, scheduled below; week/history lists: scheduled first, Anytime last.
 - **Toggle done:** one-off → `task.done`; occurrence → `occurrences[key].done`.
 - **Move to tomorrow:** one-off → change date, `done=false`, `carriedOver=true`; occurrence → mark skipped + create one-off copy on next day (`carriedOver`).
 - **Delete:** one-off → remove. Occurrence → modal: "Only this day" (skip) or "This and all future days" (`endDate = date - 1`; drop the series if that is before `anchorDate`).

@@ -80,6 +80,10 @@
   list-style: none;
 }
 
+.task-list__items + .task-list__items--scheduled {
+  margin-top: var(--eink-size-24);
+}
+
 .task-row {
   padding: var(--eink-size-8) 0;
 }
