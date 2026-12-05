@@ -26,7 +26,7 @@ This application was **reimplemented from a design prototype with security-by-de
 
 ## Features
 
-- **Day view**: hour timeline with a live "now" marker, the day's habits, scheduled and "Anytime" lists, expandable rows with notes, edit, move-to-tomorrow and delete. In portrait it shows one pane at a time and opens on the list.
+- **Day view**: hour timeline with a live "now" marker, the day's habits, one task list with done/total progress (anytime tasks first, scheduled tasks below), expandable rows with notes, edit, move-to-tomorrow and delete. In portrait it shows one pane at a time and opens on the list.
 - **Week view**: Monday to Sunday columns with per-day progress, today highlighted, tap a day to open it. A "Habits" switch at the end of the heading line swaps the same view between tasks and habits.
 - **History view**: 18-week completion heatmaps for tasks and for habits, plus a drill-down into any day where tasks and habits can still be checked off.
 - **Stats view**: habit streaks (current, longest, 30-day rate, always/never flags), weekly task trend, and completion by weekday, project and priority; portrait splits it into habits and tasks, switched with a "Habits" toggle in the heading.

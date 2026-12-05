@@ -23,7 +23,7 @@ import { CarryOverBanner } from "./carry-over-banner.component";
 import { HabitList } from "./habit-list.component";
 import { TaskList } from "./task-list.component";
 
-/** The Day view: header with task progress, hour timeline, the day's habits and the scheduled / anytime task lists. */
+/** The Day view: header with task progress, hour timeline, the day's habits and the combined task list (anytime first, then scheduled). */
 export function DayView() {
   const date = useUiStore((state) => state.date);
   const openRow = useUiStore((state) => state.openRow);
@@ -125,15 +125,8 @@ export function DayView() {
               />
             ) : null}
             <TaskList
-              title="Scheduled"
-              tasks={scheduled}
-              openRow={openRow}
-              onToggleRow={toggleRow}
-              actions={actions}
-            />
-            <TaskList
-              title="Anytime"
-              tasks={anytime}
+              anytime={anytime}
+              scheduled={scheduled}
               openRow={openRow}
               onToggleRow={toggleRow}
               actions={actions}

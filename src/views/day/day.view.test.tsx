@@ -39,16 +39,27 @@ const renderDay = async () => {
 };
 
 describe("Day view", () => {
-  it("shows progress, today pill and both sections", async () => {
+  it("shows progress, today pill and one task list with anytime tasks first", async () => {
     await renderDay();
     expect(screen.getByText("0 of 3 done")).toBeInTheDocument();
     expect(screen.getByText("Today", { selector: ".eink-pill__label" })).toBeInTheDocument();
-    expect(
-      within(screen.getByRole("region", { name: "Scheduled" })).getByText("Draft roadmap"),
-    ).toBeInTheDocument();
-    expect(
-      within(screen.getByRole("region", { name: "Anytime" })).getByText("Call mum"),
-    ).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Scheduled" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Anytime" })).not.toBeInTheDocument();
+    const list = screen.getByRole("region", { name: "Tasks" });
+    const titles = within(list)
+      .getAllByRole("button", { expanded: false })
+      .map((button) => button.textContent ?? "");
+    expect(titles.findIndex((t) => t.includes("Call mum"))).toBe(0);
+    expect(titles.findIndex((t) => t.includes("Stretch"))).toBe(1);
+    expect(titles.findIndex((t) => t.includes("Draft roadmap"))).toBe(2);
+  });
+
+  it("shows done/total progress in the task list header", async () => {
+    await renderDay();
+    const list = screen.getByRole("region", { name: "Tasks" });
+    expect(within(list).getByText("0/3")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("checkbox", { name: 'Mark "Call mum" as done' }));
+    expect(within(list).getByText("1/3")).toBeInTheDocument();
   });
 
   it("toggles a one-off task and an occurrence", async () => {
@@ -115,19 +126,19 @@ describe("Day view", () => {
   it("shows both panes and no toggle in landscape", async () => {
     await renderDay();
     expect(screen.queryByRole("switch", { name: "List" })).not.toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Scheduled" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Tasks" })).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: "Draft roadmap" }).length).toBeGreaterThan(0);
   });
 
   it("shows one pane at a time in portrait, starting with the list", async () => {
     stubMatchMedia((query) => query === PORTRAIT_QUERY);
     await renderDay();
-    expect(screen.getByRole("region", { name: "Scheduled" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Tasks" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Draft roadmap" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("switch", { name: "List" }));
-    expect(screen.queryByRole("region", { name: "Scheduled" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Tasks" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("switch", { name: "List" }));
-    expect(screen.getByRole("region", { name: "Scheduled" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Tasks" })).toBeInTheDocument();
   });
 
   it("hides the today pill and banner on other days", async () => {
